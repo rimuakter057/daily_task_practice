@@ -2,6 +2,8 @@ import 'package:daily_task/todo/functions/models/todo_model.dart';
 import 'package:daily_task/todo/screens/add_todo_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'edit_todo.dart';
+
 class TodoScreens extends StatefulWidget {
   const TodoScreens({super.key});
 
@@ -56,10 +58,22 @@ appBar: AppBar(title: Text("todo list"),),
             return ListTile(
               title: Text(getTodo.title),
               subtitle:Text(getTodo.description),
-              trailing: IconButton(onPressed: (){
-                _deleteTodo(index);
-              },
-                  icon: Icon(Icons.delete)),
+              trailing:
+              Wrap(
+                children: [
+                  IconButton(onPressed: (){
+                   Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                       EditTodoScreens(
+      todo:todoList.first, onUpdateTodo: (int , TodoModel ) {  } ,)
+                   ));
+                  },
+                      icon: Icon(Icons.edit)),
+                  IconButton(onPressed: (){
+                    _deleteTodo(index);
+                  },
+                      icon: Icon(Icons.delete)),
+                ],
+              ),
             );
           
         
