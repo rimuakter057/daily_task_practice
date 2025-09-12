@@ -13,7 +13,7 @@ void main() {
     systemNavigationBarColor: Colors.transparent,
   ));
 
-  runApp(const MyApp());
+  runApp( MyApp());
 }
 
 
